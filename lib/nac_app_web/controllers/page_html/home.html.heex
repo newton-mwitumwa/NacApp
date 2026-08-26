@@ -1,0 +1,858 @@
+<Layouts.flash_group flash={@flash} />
+
+<main id="landing-page" class="min-h-screen bg-[#f7f8f4] text-[#162434]">
+  <section id="hero" class="relative isolate min-h-[92vh] overflow-x-hidden bg-[#162434]">
+    <img
+      src={~p"/images/image3.png"}
+      data-image-rotator
+      data-image-rotator-sources={"#{~p"/images/image3.png"},#{~p"/images/image4.png"},#{~p"/images/image5.png"}"}
+      alt=""
+      class="absolute inset-0 -z-30 h-full w-full object-cover object-center transition-opacity duration-700"
+    />
+    <div class="absolute inset-0 -z-20 bg-[#162434]/18"></div>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(22,36,52,0.68),rgba(22,36,52,0.38)_42%,rgba(22,36,52,0.06)),radial-gradient(circle_at_82%_18%,rgba(248,178,74,0.18),transparent_30%)]">
+    </div>
+
+    <header
+      id="site-header"
+      class="fixed inset-x-0 top-0 z-50 border-b border-white/12 bg-[#162434]/82 shadow-[0_16px_42px_rgba(0,0,0,0.12)] backdrop-blur-xl"
+    >
+      <nav
+        id="main-nav"
+        class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-8 lg:py-5"
+      >
+        <a id="brand-link" href="/" class="group inline-flex min-w-0 items-center gap-3">
+          <span class="grid size-12 shrink-0 place-items-center rounded-md bg-white shadow-lg ring-1 ring-white/60 transition group-hover:-translate-y-0.5 sm:size-14">
+            <img src={~p"/images/image1.png"} alt="NAC" class="h-10 w-auto sm:h-12" />
+          </span>
+          <span class="min-w-0">
+            <span class="block text-2xl font-extrabold leading-none text-white sm:text-3xl">
+              NAC
+            </span>
+            <span class="mt-1 hidden text-[0.62rem] font-bold uppercase tracking-[0.28em] text-white/72 sm:block">
+              New Apostolic Church
+            </span>
+          </span>
+        </a>
+
+        <div
+          id="desktop-nav-links"
+          class="hidden items-center gap-8 text-sm font-bold uppercase tracking-wide text-white/86 lg:flex"
+        >
+          <a href="#hero" class="transition hover:text-[#f8b24a]">Home</a>
+          <a href="#church-services" class="transition hover:text-[#f8b24a]">Services</a>
+          <a href="#music-library" class="transition hover:text-[#f8b24a]">Music</a>
+          <a :if={@history_entries != []} href="#history" class="transition hover:text-[#f8b24a]">
+            History
+          </a>
+          <%!-- <a href="#ministries" class="transition hover:text-[#f8b24a]">Ministries</a> --%>
+          <a href="#visit" class="transition hover:text-[#f8b24a]">Visit</a>
+          <a href="#about-us" class="transition hover:text-[#f8b24a]">About Us</a>
+          <a href="#contact" class="transition hover:text-[#f8b24a]">Contacts</a>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            id="login-button"
+            href="#login"
+            class="hidden rounded-md bg-[#f8b24a] px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-[#162434] shadow-[0_18px_36px_rgba(248,178,74,0.24)] transition hover:-translate-y-0.5 hover:bg-[#ffd074] focus:outline-none focus:ring-2 focus:ring-[#f8b24a] focus:ring-offset-2 focus:ring-offset-[#162434] sm:inline-flex"
+          >
+            Login
+          </a>
+          <details id="mobile-menu" class="relative lg:hidden">
+            <summary
+              id="mobile-menu-button"
+              class="inline-grid size-11 cursor-pointer list-none place-items-center rounded-md border border-white/20 bg-white/10 text-white backdrop-blur-sm transition hover:border-[#f8b24a]/70 hover:text-[#f8b24a] [&::-webkit-details-marker]:hidden"
+              aria-label="Open menu"
+            >
+              <.icon name="hero-bars-3" class="size-6" />
+            </summary>
+            <div class="absolute right-0 top-14 w-64 overflow-hidden rounded-md border border-slate-200 bg-white text-sm font-bold uppercase tracking-wide text-[#162434] shadow-2xl">
+              <a
+                href="#hero"
+                class="block px-5 py-4 transition hover:bg-[#fff6e8] hover:text-[#b46b11]"
+              >
+                Home
+              </a>
+              <a
+                href="#church-services"
+                class="block px-5 py-4 transition hover:bg-[#fff6e8] hover:text-[#b46b11]"
+              >
+                Services
+              </a>
+              <a
+                href="#music-library"
+                class="block px-5 py-4 transition hover:bg-[#fff6e8] hover:text-[#b46b11]"
+              >
+                Music
+              </a>
+
+              <a
+                :if={@history_entries != []}
+                href="#history"
+                class="block px-5 py-4 transition hover:bg-[#fff6e8] hover:text-[#b46b11]"
+              >
+                History
+              </a>
+              <a
+                href="#ministries"
+                class="block px-5 py-4 transition hover:bg-[#fff6e8] hover:text-[#b46b11]"
+              >
+                Ministries
+              </a>
+              <a
+                href="#visit"
+                class="block px-5 py-4 transition hover:bg-[#fff6e8] hover:text-[#b46b11]"
+              >
+                Visit
+              </a>
+              <a
+                href="#about-us"
+                class="block px-5 py-4 transition hover:bg-[#fff6e8] hover:text-[#b46b11]"
+              >
+                About us
+              </a>
+              <a
+                href="#contact"
+                class="block px-5 py-4 transition hover:bg-[#fff6e8] hover:text-[#b46b11]"
+              >
+                Contact
+              </a>
+              <a
+                href="#login"
+                class="block bg-[#f8b24a] px-5 py-4 text-[#162434] transition hover:bg-[#ffd074]"
+              >
+                Login
+              </a>
+            </div>
+          </details>
+        </div>
+      </nav>
+    </header>
+
+    <div class="relative z-20 mx-auto flex min-h-[92vh] max-w-7xl items-center px-4 pb-12 pt-28 sm:px-8 sm:pt-32 lg:pb-44 lg:pt-36">
+      <div class="max-w-3xl">
+        <p class="mb-5 inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.26em] text-[#f8b24a] sm:text-sm">
+          <span class="h-px w-9 bg-[#f8b24a]"></span> where everyone feels at home
+        </p>
+        <%= if @hero_theme do %>
+          <h1
+            id="landing-theme-title"
+            class="max-w-4xl text-4xl font-extrabold leading-[1.06] tracking-normal text-white sm:text-5xl lg:text-7xl"
+          >
+            {@hero_theme.theme}
+          </h1>
+          <p
+            id="landing-theme-verse"
+            class="mt-6 max-w-2xl text-base leading-8 text-white/82 sm:text-lg"
+          >
+            {@hero_theme.bible_verse}
+          </p>
+        <% else %>
+          <h1 class="max-w-4xl text-4xl font-extrabold leading-[1.06] tracking-normal text-white sm:text-5xl lg:text-7xl">
+            New Apostolic Church
+          </h1>
+          <p class="mt-6 max-w-2xl text-base leading-8 text-white/82 sm:text-lg">
+            A warm community of faith, worship, and service, growing together in Christ and sharing hope with every generation.
+          </p>
+        <% end %>
+
+        <div
+          id="landing-hero-actions"
+          class="mt-9 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center"
+        >
+          <a
+            :if={@show_attendance_button}
+            id="register-attendance-button"
+            href={~p"/register_attendance"}
+            class="inline-flex w-full items-center justify-center gap-3 rounded-md bg-white px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-[#162434] shadow-[0_20px_42px_rgba(255,255,255,0.22)] transition hover:-translate-y-0.5 hover:bg-[#fff7e8] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#162434] sm:w-auto"
+          >
+            <.icon name="hero-clipboard-document-check" class="size-5" /> Register Attendance
+          </a>
+          <a
+            :if={@show_choir_register_button}
+            id="register-choir-member-button"
+            href={~p"/register_choir_member"}
+            class="inline-flex w-full items-center justify-center gap-3 rounded-md bg-white px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-[#162434] shadow-[0_20px_42px_rgba(255,255,255,0.22)] transition hover:-translate-y-0.5 hover:bg-[#fff7e8] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#162434] sm:w-auto"
+          >
+            <.icon name="hero-user-plus" class="size-5" /> Register Choir Member
+          </a>
+          <a
+            id="get-started-button"
+            href="#church-services"
+            class="inline-flex w-full items-center justify-center gap-3 rounded-md bg-[#f8b24a] px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-[#162434] shadow-[0_20px_42px_rgba(248,178,74,0.28)] transition hover:-translate-y-0.5 hover:bg-[#ffd074] focus:outline-none focus:ring-2 focus:ring-[#f8b24a] focus:ring-offset-2 focus:ring-offset-[#162434] sm:w-auto"
+          >
+            <.icon name="hero-calendar-days" class="size-5" /> Service Times
+          </a>
+          <a
+            id="visit-button"
+            href="#visit"
+            class="inline-flex w-full items-center justify-center gap-3 rounded-md border border-white/26 bg-white/10 px-7 py-4 text-sm font-extrabold uppercase tracking-wide text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-white/50 hover:bg-white/16 sm:w-auto"
+          >
+            Plan a Visit <.icon name="hero-arrow-right" class="size-5" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative z-10 bg-[#162434] pb-5 lg:absolute lg:inset-x-0 lg:bottom-0 lg:bg-transparent lg:pb-0">
+      <div class="mx-auto grid max-w-7xl gap-3 px-4 pb-5 sm:grid-cols-3 sm:px-8">
+        <div class="border border-white/14 bg-white/12 px-5 py-4 text-white shadow-lg backdrop-blur-md">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#f8b24a]">Welcome</p>
+          <p class="mt-1 text-sm leading-6 text-white/82">
+            A place for families, youth, and visitors.
+          </p>
+        </div>
+        <div class="border border-white/14 bg-white/12 px-5 py-4 text-white shadow-lg backdrop-blur-md">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#f8b24a]">Worship</p>
+          <p class="mt-1 text-sm leading-6 text-white/82">
+            Prayer, music, scripture, and fellowship.
+          </p>
+        </div>
+        <div class="border border-white/14 bg-white/12 px-5 py-4 text-white shadow-lg backdrop-blur-md">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-[#f8b24a]">Service</p>
+          <p class="mt-1 text-sm leading-6 text-white/82">
+            Faith expressed through care and compassion.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="church-services" class="bg-white px-5 py-16 text-[#162434] sm:px-8 lg:py-20">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div>
+          <p class="text-sm font-extrabold uppercase tracking-[0.26em] text-[#b46b11]">
+            Gather with us
+          </p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            Live Service Time
+          </h2>
+        </div>
+        <p class="max-w-2xl text-base leading-8 text-slate-600 lg:justify-self-end">
+          Join us during the week and on Sunday for worship, teaching, prayer, and fellowship. Everyone is welcome.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        <div class="group rounded-md border border-slate-200 bg-[#f7f8f4] p-7 shadow-sm transition hover:-translate-y-1 hover:border-[#f8b24a]/60 hover:shadow-xl">
+          <div class="grid size-12 place-items-center rounded-md bg-[#162434] text-white transition group-hover:bg-[#f8b24a] group-hover:text-[#162434]">
+            <.icon name="hero-clock" class="size-7" />
+          </div>
+          <h3 class="mt-6 text-2xl font-extrabold tracking-tight">Wednesday Service</h3>
+          <p class="mt-3 text-lg font-bold text-[#b46b11]">between 15:00 PM to 19:00 PM</p>
+          <p class="mt-4 text-sm leading-7 text-slate-600">
+            Midweek worship and encouragement for the whole congregation.
+          </p>
+        </div>
+
+        <div class="group rounded-md border border-slate-200 bg-[#162434] p-7 text-white shadow-[0_20px_50px_rgba(22,36,52,0.18)] transition hover:-translate-y-1">
+          <div class="grid size-12 place-items-center rounded-md bg-[#f8b24a] text-[#162434]">
+            <.icon name="hero-sparkles" class="size-7" />
+          </div>
+          <h3 class="mt-6 text-2xl font-extrabold tracking-tight">Sunday Service</h3>
+          <p class="mt-3 text-lg font-bold text-[#f8b24a]">09:00 AM</p>
+          <p class="mt-4 text-sm leading-7 text-white/76">
+            A joyful morning of worship, word, and shared community.
+          </p>
+        </div>
+
+        <div class="group rounded-md border border-slate-200 bg-[#f7f8f4] p-7 shadow-sm transition hover:-translate-y-1 hover:border-[#f8b24a]/60 hover:shadow-xl">
+          <div class="grid size-12 place-items-center rounded-md bg-[#162434] text-white transition group-hover:bg-[#f8b24a] group-hover:text-[#162434]">
+            <.icon name="hero-megaphone" class="size-7" />
+          </div>
+          <h3 class="mt-6 text-2xl font-extrabold tracking-tight">Announcements!</h3>
+          <div id="landing-announcements" class="mt-5 space-y-4">
+            <div :if={@announcements == []} id="landing-announcements-empty">
+              <p class="text-lg font-bold text-[#b46b11]">No announcements yet</p>
+              <p class="mt-3 text-sm leading-7 text-slate-600">
+                Please check back soon for church updates and upcoming events.
+              </p>
+            </div>
+
+            <article
+              :for={announcement <- @announcements}
+              id={"landing-announcement-#{announcement.id}"}
+              class="border-t border-slate-200 pt-4 first:border-t-0 first:pt-0"
+            >
+              <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#b46b11]">
+                {announcement.announcement_type}
+              </p>
+              <h4 class="mt-2 text-lg font-extrabold text-[#162434]">
+                {announcement.announcement}
+              </h4>
+              <p class="mt-2 text-sm font-bold text-slate-700">
+                {format_announcement_datetime(announcement.date_and_time)}
+              </p>
+              <p class="mt-2 text-sm leading-7 text-slate-600">
+                {announcement.description}
+              </p>
+              <p
+                :if={announcement.venue}
+                class="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[#b46b11]"
+              >
+                <.icon name="hero-map-pin" class="size-4" /> {announcement.venue}
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="music-library" class="bg-[#162434] px-5 py-16 text-white sm:px-8 lg:py-20">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div>
+          <p class="text-sm font-extrabold uppercase tracking-[0.26em] text-[#f8b24a]">
+            Music library
+          </p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            Choir music for worship and practice.
+          </h2>
+        </div>
+        <p class="max-w-2xl text-base leading-8 text-white/72 lg:justify-self-end">
+          Download the PDF copy and listen to the audio guide for music published by the choir team.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 xl:grid-cols-2 xl:items-start">
+        <section
+          :if={@landing_rehearsal_plans != []}
+          id="landing-rehearsal-plans"
+          class="overflow-hidden rounded-md border border-white/12 bg-white/[0.06] shadow-[0_24px_70px_rgba(0,0,0,0.18)] backdrop-blur-sm"
+        >
+          <div class="border-b border-white/10 bg-[#111f2e]/70 p-5">
+            <div class="flex items-start gap-4">
+              <span class="grid size-12 shrink-0 place-items-center rounded-md bg-[#f8b24a] text-[#162434] shadow-[0_16px_34px_rgba(248,178,74,0.22)]">
+                <.icon name="hero-clipboard-document-list" class="size-7" />
+              </span>
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-[0.28em] text-[#f8b24a]">
+                  Rehearsal plans
+                </p>
+                <h3 class="mt-2 text-xl font-extrabold leading-tight tracking-tight">
+                  Music team preparation notes.
+                </h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid gap-4 p-4 sm:p-5">
+            <article
+              :for={plan <- @landing_rehearsal_plans}
+              id={"landing-rehearsal-plan-#{plan.id}"}
+              class="group overflow-hidden rounded-md border border-white/12 bg-[#f7f8f4] text-[#162434] shadow-lg transition hover:-translate-y-0.5 hover:border-[#f8b24a]/60 hover:shadow-2xl"
+            >
+              <div class="flex flex-col gap-4 border-b border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-2 rounded-md bg-[#fff3df] px-3 py-1.5 text-xs font-extrabold uppercase tracking-wide text-[#b46b11]">
+                      <.icon name="hero-musical-note" class="size-4" /> Rehearsal
+                    </span>
+                    <p class="text-xs font-extrabold uppercase tracking-[0.2em] text-slate-500">
+                      {landing_program_event_name(
+                        @landing_rehearsal_plan_event_names,
+                        plan.program_event_id
+                      )}
+                    </p>
+                  </div>
+                  <h4 class="mt-3 text-2xl font-extrabold tracking-tight text-[#162434]">
+                    {format_rehearsal_plan_date(plan.date)}
+                  </h4>
+                </div>
+                <span class="hidden h-12 w-1 rounded-full bg-[#f8b24a] transition group-hover:h-16 sm:block">
+                </span>
+              </div>
+              <div class="grid gap-2 p-5">
+                <p
+                  :for={line <- rehearsal_plan_lines(plan.rehearsal_plan)}
+                  class="rounded-md border border-slate-200 bg-white px-4 py-3 text-sm font-bold leading-6 text-slate-700"
+                >
+                  {line}
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <div
+          id="landing-audio-music"
+          class={[
+            "grid gap-5",
+            @landing_rehearsal_plans == [] && "xl:col-span-2 lg:grid-cols-2",
+            @landing_rehearsal_plans != [] && "content-start"
+          ]}
+        >
+          <div
+            :if={@audio_music_entries == []}
+            id="landing-audio-music-empty"
+            class="rounded-md border border-white/12 bg-white/8 p-6 text-white/76"
+          >
+            <p class="text-lg font-extrabold text-[#f8b24a]">No music files available</p>
+            <p class="mt-3 text-sm leading-7">
+              Please check back soon for published choir music files.
+            </p>
+          </div>
+
+          <article
+            :for={entry <- @audio_music_entries}
+            id={"landing-audio-music-#{entry.id}"}
+            class="rounded-md border border-white/12 bg-white/8 p-5 shadow-lg backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/12"
+          >
+            <div class="flex items-start gap-4">
+              <span class="grid size-12 shrink-0 place-items-center rounded-md bg-[#f8b24a] text-[#162434]">
+                <.icon name="hero-musical-note" class="size-7" />
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#f8b24a]">
+                  {entry.category_name}
+                </p>
+                <h3 class="mt-2 text-xl font-extrabold tracking-tight">PDF and audio files</h3>
+              </div>
+            </div>
+
+            <div class="mt-5 grid gap-4">
+              <a
+                :if={entry.pdf_file != nil and entry.pdf_file != ""}
+                id={"landing-audio-music-pdf-#{entry.id}"}
+                href={entry.pdf_file}
+                target="_blank"
+                class="inline-flex items-center justify-center gap-2 rounded-md bg-white px-4 py-3 text-sm font-extrabold text-[#162434] transition hover:-translate-y-0.5 hover:bg-[#fff7e8]"
+              >
+                <.icon name="hero-document-text" class="size-5" /> Open PDF
+              </a>
+
+              <div
+                :if={entry.audio_file != nil and entry.audio_file != ""}
+                id={"landing-audio-music-audio-#{entry.id}"}
+                class="rounded-md bg-white/10 p-3"
+              >
+                <audio controls preload="metadata" class="h-10 w-full">
+                  <source src={entry.audio_file} />
+                </audio>
+                <a
+                  href={entry.audio_file}
+                  download
+                  class="mt-3 inline-flex items-center gap-2 text-sm font-extrabold text-[#f8b24a] transition hover:text-white"
+                >
+                  <.icon name="hero-arrow-down-tray" class="size-4" /> Download audio
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about-us" class="bg-[#f7f8f4] px-5 py-16 text-[#162434] sm:px-8 lg:py-20">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
+      <div class="lg:sticky lg:top-28">
+        <p class="text-sm font-extrabold uppercase tracking-[0.26em] text-[#b46b11]">
+          About us
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          New Apostolic Church in Zambia, Malawi and Zimbabwe.
+        </h2>
+
+        <section
+          :if={@show_attendance_qr_code}
+          id="landing-attendance-qr-code"
+          class="landing-attendance-qr-print mt-10 w-fit rounded-md border border-slate-200 bg-white p-5 shadow-[0_18px_45px_rgba(22,36,52,0.12)]"
+        >
+          <div class="grid place-items-center">
+            <p class="sr-only">Scan this QR code to open attendance registration.</p>
+            <p id="landing-attendance-qr-code-url" class="sr-only">
+              {@attendance_register_url}
+            </p>
+            <img
+              id="landing-attendance-qr-code-image"
+              src={@attendance_qr_code_uri}
+              alt="Attendance register QR code"
+              class="ticket-barcode-image size-72 bg-white object-contain"
+            />
+          </div>
+        </section>
+      </div>
+
+      <div class="grid gap-5">
+        <article class="rounded-md border border-slate-200 bg-white p-7 shadow-sm">
+          <h3 class="text-2xl font-extrabold tracking-tight">Who we are</h3>
+          <p class="mt-4 text-base leading-8 text-slate-600">
+            We are part of the international New Apostolic Church, headquartered in Zurich, Switzerland, and led by living Apostles with the Chief Apostle at the head.
+          </p>
+        </article>
+        <article class="rounded-md border border-slate-200 bg-white p-7 shadow-sm">
+          <h3 class="text-2xl font-extrabold tracking-tight">When do we attend services?</h3>
+          <p class="mt-4 text-base leading-8 text-slate-600">
+            Divine services are held on Sundays at 09:00 and on Wednesdays between 15:00 and 19:00 depending on the area. Wedding and funeral services usually begin at 10:00.
+          </p>
+        </article>
+        <article class="rounded-md border border-slate-200 bg-white p-7 shadow-sm">
+          <h3 class="text-2xl font-extrabold tracking-tight">What do we believe in?</h3>
+          <p class="mt-4 text-base leading-8 text-slate-600">
+            We believe in the triune God: the Father, the Son Jesus Christ, and the Holy Spirit. Our faith is lived through worship, pastoral care, fellowship, and preparation for Christ's return.
+          </p>
+        </article>
+        <div class="grid gap-5 md:grid-cols-2">
+          <article class="rounded-md bg-[#162434] p-7 text-white shadow-xl">
+            <p class="text-xs font-extrabold uppercase tracking-[0.24em] text-[#f8b24a]">
+              Vision
+            </p>
+            <p class="mt-4 text-base leading-8 text-white/78">
+              A church where people feel at home and, inspired by the Holy Spirit and love for God, align their lives to the gospel of Jesus Christ.
+            </p>
+          </article>
+          <article class="rounded-md bg-[#f8b24a] p-7 text-[#162434] shadow-xl">
+            <p class="text-xs font-extrabold uppercase tracking-[0.24em] text-[#7a4707]">
+              Mission
+            </p>
+            <p class="mt-4 text-base leading-8 text-[#162434]/78">
+              Reaching out to all people with the gospel, baptising with water and the Holy Spirit, providing soul care, and cultivating warm fellowship.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    :if={@history_entries != []}
+    id="history"
+    class="bg-[#162434] px-5 py-16 text-white sm:px-8 lg:py-20"
+  >
+    <div class="mx-auto max-w-7xl">
+      <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <div>
+          <p class="text-sm font-extrabold uppercase tracking-[0.26em] text-[#f8b24a]">
+            History
+          </p>
+          <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            History of the Church in Zambia, Malawi and Zimbabwe.
+          </h2>
+        </div>
+        <p class="max-w-2xl text-base leading-8 text-white/72 lg:justify-self-end">
+          From apostolic renewal in the 1830s to the present district work, the history is marked by faith, pastoral travel, ordinations, congregation building, and service to souls.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-4">
+        <article
+          :for={item <- @history_entries}
+          id={"history-entry-#{item.id}"}
+          class="grid gap-4 rounded-md border border-white/12 bg-white/8 p-5 shadow-lg backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/12 md:grid-cols-[10rem_1fr]"
+        >
+          <p class="text-2xl font-extrabold text-[#f8b24a]">{item.year_label}</p>
+          <p class="text-base leading-8 text-white/76">{item.description}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="bg-white px-5 py-16 text-[#162434] sm:px-8 lg:py-20">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div>
+        <p class="text-sm font-extrabold uppercase tracking-[0.26em] text-[#b46b11]">
+          Plan your visit
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          Come as you are. There is room for you here.
+        </h2>
+        <p class="mt-5 text-base leading-8 text-slate-600">
+          Whether it is your first time or you are returning home, our congregation is ready to welcome you.
+        </p>
+      </div>
+
+      <div id="visit-actions" class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-md border border-slate-200 bg-[#f7f8f4] p-6">
+          <.icon name="hero-map-pin" class="size-8 text-[#b46b11]" />
+          <h3 class="mt-5 text-xl font-extrabold">Find Us</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Visit the local NAC congregation and worship with us this week.
+          </p>
+        </div>
+        <div class="rounded-md border border-slate-200 bg-[#f7f8f4] p-6">
+          <.icon name="hero-chat-bubble-left-right" class="size-8 text-[#b46b11]" />
+          <h3 class="mt-5 text-xl font-extrabold">Talk to Us</h3>
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Reach out for prayer, service details, or a conversation before visiting.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="bg-[#f7f8f4] px-5 py-16 text-[#162434] sm:px-8 lg:py-20">
+    <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div>
+        <p class="text-sm font-extrabold uppercase tracking-[0.26em] text-[#b46b11]">
+          Contact
+        </p>
+        <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          Send us a message.
+        </h2>
+        <p class="mt-5 text-base leading-8 text-slate-600">
+          Use the contact form for questions about services, congregations, activities, or general church information.
+        </p>
+        <div class="mt-8 rounded-md border border-slate-200 bg-white p-6 shadow-sm">
+          <div class="flex items-start gap-4">
+            <span class="grid size-12 shrink-0 place-items-center rounded-md bg-[#fff3df] text-[#b46b11]">
+              <.icon name="hero-shield-check" class="size-7" />
+            </span>
+            <div>
+              <h3 class="text-xl font-extrabold">Privacy note</h3>
+              <p class="mt-2 text-sm leading-7 text-slate-600">
+                Your data is used only to process your request. You can ask for further information or revocation instructions at any time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-2xl rounded-2xl border border-slate-200 bg-white p-5 shadow-xl sm:p-6">
+        <div class="mb-5">
+          <h2 class="text-2xl font-black text-[#162434]">
+            Contact Us
+          </h2>
+
+          <p class="mt-1 text-sm text-slate-500">
+            Send us a message and we’ll get back to you shortly.
+          </p>
+        </div>
+
+        <.form
+          for={%{}}
+          as={:contact}
+          id="landing-contact-form"
+          action={~p"/contact"}
+          method="post"
+          class="space-y-4"
+        >
+          <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                for="contact-name"
+                class="mb-1 block text-sm font-medium text-slate-700"
+              >
+                Full name
+              </label>
+
+              <input
+                id="contact-name"
+                name="contact[name]"
+                type="text"
+                placeholder="John Doe"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+              />
+            </div>
+
+            <div>
+              <label
+                for="contact-email"
+                class="mb-1 block text-sm font-medium text-slate-700"
+              >
+                Email address
+              </label>
+
+              <input
+                id="contact-email"
+                name="contact[email]"
+                type="email"
+                placeholder="john@example.com"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="contact-message"
+              class="mb-1 block text-sm font-medium text-slate-700"
+            >
+              Message
+            </label>
+
+            <textarea
+              id="contact-message"
+              name="contact[message]"
+              rows="4"
+              placeholder="Write your message..."
+              required
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+            ></textarea>
+          </div>
+
+          <div>
+            <label
+              for="contact-spam-answer"
+              class="mb-1 block text-sm font-medium text-slate-700"
+            >
+              Spam protection: 7 + 5 = ?
+            </label>
+
+            <input
+              id="contact-spam-answer"
+              name="contact[spam_answer]"
+              type="text"
+              placeholder="Your answer"
+              required
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-100"
+            />
+          </div>
+
+          <label
+            for="contact-consent"
+            class="flex items-start gap-3 text-sm text-slate-600"
+          >
+            <input
+              id="contact-consent"
+              name="contact[consent]"
+              value="true"
+              type="checkbox"
+              required
+              class="mt-1 h-4 w-4 rounded border-slate-300 text-amber-500 focus:ring-amber-400"
+            />
+
+            <span>
+              I agree to the processing of my information.
+            </span>
+          </label>
+
+          <button
+            id="contact-submit-button"
+            type="submit"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#162434] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#24384f] focus:outline-none focus:ring-2 focus:ring-amber-200 sm:w-auto"
+          >
+            Send Message
+            <.icon
+              name="hero-paper-airplane"
+              class="size-4"
+            />
+          </button>
+        </.form>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="login"
+    class="fixed inset-0 z-[80] hidden min-h-screen place-items-center bg-[#e3e3e3] px-4 py-8 target:grid"
+    aria-labelledby="login-title"
+  >
+    <a href="#hero" class="absolute inset-0" aria-label="Close login form"></a>
+    <img
+      src={~p"/images/image3.png"}
+      data-image-rotator
+      data-image-rotator-sources={"#{~p"/images/image3.png"},#{~p"/images/image4.png"},#{~p"/images/image5.png"}"}
+      alt=""
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700"
+    />
+    <div class="pointer-events-none absolute inset-0 bg-[#e3e3e3]/38 backdrop-blur-[1px]"></div>
+    <div class="relative w-full max-w-[28rem] pt-16">
+      <a
+        id="login-close-button"
+        href="#hero"
+        class="absolute right-1 top-0 z-20 grid size-9 place-items-center text-[#1f2b2f] transition hover:rotate-90 hover:text-[#004d66] focus:outline-none focus:ring-2 focus:ring-[#004d66]"
+        aria-label="Close login form"
+      >
+        <.icon name="hero-x-mark" class="size-9 stroke-[1.6]" />
+      </a>
+
+      <div class="absolute left-1/2 top-0 z-10 grid size-32 -translate-x-1/2 place-items-center overflow-hidden rounded-full border-[8px] border-white bg-[#004d66] shadow-[0_16px_34px_rgba(0,77,102,0.2)] sm:size-36">
+        <img
+          src={~p"/images/image2.png"}
+          alt="NAC account"
+          class="h-full w-full object-cover"
+        />
+      </div>
+
+      <div class="overflow-hidden rounded-[3rem] bg-[#004d66] shadow-[0_28px_70px_rgba(0,77,102,0.28)]">
+        <div class="rounded-[3rem] bg-white px-6 pb-6 pt-28 sm:px-12 sm:pb-8 sm:pt-30">
+          <h2 id="login-title" class="sr-only">Login</h2>
+
+          <.form
+            for={%{}}
+            as={:user}
+            id="login-form"
+            action={~p"/users/log_in"}
+            method="post"
+            class="space-y-5"
+          >
+            <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+
+            <div class="space-y-4">
+              <div class="grid grid-cols-[2.25rem_1fr] items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-lg bg-[#004d66] text-white">
+                  <.icon name="hero-envelope" class="size-5" />
+                </span>
+                <.input
+                  id="login-email"
+                  name="user[email]"
+                  value=""
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Email"
+                  required
+                  class="w-full rounded-full border-0 bg-[#679aa4] px-6 py-3 text-lg font-medium italic text-white outline-none transition placeholder:text-white/86 focus:bg-[#5f929c] focus:ring-4 focus:ring-[#004d66]/18"
+                />
+              </div>
+
+              <div class="grid grid-cols-[2.25rem_1fr] items-center gap-3">
+                <span class="grid size-8 place-items-center rounded-lg bg-[#004d66] text-white">
+                  <.icon name="hero-lock-closed" class="size-5" />
+                </span>
+                <.input
+                  id="login-password"
+                  name="user[password]"
+                  value=""
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Password"
+                  required
+                  class="w-full rounded-full border-0 bg-[#679aa4] px-6 py-3 text-lg font-medium italic text-white outline-none transition placeholder:text-white/86 focus:bg-[#5f929c] focus:ring-4 focus:ring-[#004d66]/18"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 text-sm font-bold italic text-[#004d66] sm:flex-row sm:items-center sm:justify-between">
+              <label for="login-remember-me" class="inline-flex items-center gap-3">
+                <input
+                  id="login-remember-me"
+                  name="user[remember_me]"
+                  value="true"
+                  type="checkbox"
+                  class="peer sr-only"
+                />
+                <span class="grid size-7 place-items-center rounded-md border-[3px] border-[#004d66] bg-white text-transparent transition peer-checked:bg-[#004d66] peer-checked:text-white">
+                  <.icon name="hero-check" class="size-5 stroke-[3]" />
+                </span>
+                Remember me
+              </label>
+            </div>
+
+            <button
+              id="login-submit-button"
+              type="submit"
+              class="mx-auto mt-2 flex w-fit min-w-40 items-center justify-center gap-2 rounded-full bg-[#004d66] px-8 py-3 text-base font-extrabold uppercase tracking-[0.08em] text-white shadow-[0_14px_28px_rgba(0,77,102,0.24)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#063f54] hover:shadow-[0_18px_34px_rgba(0,77,102,0.3)] focus:outline-none focus:ring-4 focus:ring-[#679aa4] active:translate-y-0"
+            >
+              Login <.icon name="hero-arrow-right" class="size-5 stroke-[2.4]" />
+            </button>
+          </.form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="border-t border-white/10 bg-[#162434] px-5 py-6 text-center text-sm text-white/70 sm:px-8">
+    <div class="mx-auto max-w-7xl">
+      <p>
+        © {Date.utc_today().year} New Apostolic Church. All rights reserved.
+      </p>
+    </div>
+  </footer>
+</main>

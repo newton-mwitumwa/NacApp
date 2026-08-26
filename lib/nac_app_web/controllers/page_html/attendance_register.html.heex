@@ -1,0 +1,122 @@
+<Layouts.flash_group flash={@flash} />
+
+<main
+  id="public-attendance-page"
+  class="grid min-h-screen place-items-center bg-[#162434] px-4 py-10 text-[#162434]"
+>
+  <img
+    src={~p"/images/image3.png"}
+    data-image-rotator
+    data-image-rotator-sources={"#{~p"/images/image3.png"},#{~p"/images/image4.png"},#{~p"/images/image5.png"}"}
+    alt=""
+    class="fixed inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-700"
+  />
+  <div class="fixed inset-0 -z-10 bg-[#162434]/72"></div>
+
+  <section
+    id="attendance-popup"
+    class="w-full max-w-2xl overflow-hidden rounded-lg border border-white/20 bg-white shadow-[0_30px_90px_rgba(0,0,0,0.32)]"
+  >
+    <div class="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-5 sm:px-7">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#b46b11]">
+          Choir practice
+        </p>
+        <h1 class="mt-2 text-2xl font-extrabold tracking-normal text-[#162434] sm:text-3xl">
+          Register Attendance
+        </h1>
+      </div>
+      <.link
+        id="attendance-popup-close"
+        navigate={~p"/"}
+        class="grid size-10 shrink-0 place-items-center rounded-md border border-slate-200 text-slate-500 transition hover:border-[#f8b24a] hover:bg-[#fff7e8] hover:text-[#162434]"
+      >
+        <.icon name="hero-x-mark" class="size-5" />
+      </.link>
+    </div>
+
+    <.form
+      for={@attendance_form}
+      id="public-attendance-form"
+      action={~p"/register_attendance"}
+      method="post"
+      class="space-y-5 px-5 py-6 sm:px-7"
+    >
+      <div
+        id="attendance-selected-config"
+        class="grid gap-3 rounded-lg border border-[#f1d9b4] bg-[#fff8ec] p-4 text-sm sm:grid-cols-2"
+      >
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#b46b11]">
+            Program event
+          </p>
+          <p id="attendance-selected-program-event" class="mt-1 font-extrabold text-[#162434]">
+            {@program_event_name}
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.16em] text-[#b46b11]">
+            Practice date
+          </p>
+          <p id="attendance-selected-practice-date" class="mt-1 font-extrabold text-[#162434]">
+            {if(@practice_date, do: Calendar.strftime(@practice_date, "%d %b %Y"), else: "-")}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <.input
+          field={@attendance_form[:member_number]}
+          type="text"
+          label="Man number"
+          placeholder="Enter man number"
+          autocomplete="off"
+          inputmode="numeric"
+          autofocus
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-[#162434] outline-none transition placeholder:text-slate-400 focus:border-[#f8b24a] focus:ring-4 focus:ring-[#f8b24a]/20"
+        />
+        <.input
+          field={@attendance_form[:attendance_status]}
+          type="select"
+          label="Attendance"
+          options={@attendance_status_options}
+          required
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-[#162434] outline-none transition focus:border-[#f8b24a] focus:ring-4 focus:ring-[#f8b24a]/20"
+        />
+        <.input
+          field={@attendance_form[:missed_reason]}
+          type="text"
+          label="Missed reason"
+          placeholder="Required when missed"
+          autocomplete="off"
+          class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-[#162434] outline-none transition placeholder:text-slate-400 focus:border-[#f8b24a] focus:ring-4 focus:ring-[#f8b24a]/20"
+        />
+        <div class="sm:col-span-2">
+          <.input
+            field={@attendance_form[:notes]}
+            type="textarea"
+            label="Notes"
+            placeholder="Optional notes"
+            class="min-h-28 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-[#162434] outline-none transition placeholder:text-slate-400 focus:border-[#f8b24a] focus:ring-4 focus:ring-[#f8b24a]/20"
+          />
+        </div>
+      </div>
+
+      <footer class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
+        <.link
+          navigate={~p"/"}
+          class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-extrabold text-[#162434] transition hover:bg-slate-50"
+        >
+          Cancel
+        </.link>
+        <.button
+          phx-disable-with="Saving..."
+          class="inline-flex items-center justify-center gap-2 rounded-md bg-[#f8b24a] px-5 py-3 text-sm font-extrabold text-[#162434] shadow-[0_14px_30px_rgba(248,178,74,0.24)] transition hover:-translate-y-0.5 hover:bg-[#ffd074]"
+        >
+          <.icon name="hero-check" class="size-5" /> Save Attendance
+        </.button>
+      </footer>
+    </.form>
+  </section>
+</main>

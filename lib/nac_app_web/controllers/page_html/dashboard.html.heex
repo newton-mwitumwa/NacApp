@@ -1,0 +1,1125 @@
+<Layouts.flash_group flash={@flash} />
+
+<main
+  id="dashboard-page"
+  class="min-h-screen bg-[#f6f8ff] text-[#11152b]"
+>
+  <section class="grid min-h-screen min-w-0 bg-white lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div id="dashboard-navigation" class="nac-app-navigation">
+      <button
+        id="dashboard-navigation-toggle"
+        type="button"
+        class="nac-app-navigation-toggle sticky top-0 z-40 flex w-full cursor-pointer items-center justify-between gap-3 border-b border-white/10 bg-[#10143b] px-4 py-3 text-white shadow-[0_16px_36px_rgba(16,20,59,0.22)] lg:hidden"
+        aria-controls="dashboard-sidebar"
+        aria-expanded="false"
+        data-sidebar-shell-toggle
+      >
+        <span class="inline-flex min-w-0 items-center gap-3">
+          <span class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-white">
+            <img src={~p"/images/image2.png"} alt="NAC" class="h-full w-full object-cover" />
+          </span>
+          <span class="truncate text-sm font-extrabold">NAC Menu</span>
+        </span>
+        <.icon name="hero-bars-3" class="size-6" />
+      </button>
+
+      <aside
+        id="dashboard-sidebar"
+        class="flex flex-col bg-[#10143b] px-4 py-5 text-[#74799b] sm:px-5 lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:py-7"
+      >
+        <a href={~p"/dashboard"} class="flex items-center gap-3 text-white">
+          <span class="grid size-12 place-items-center overflow-hidden rounded-xl bg-white shadow-[0_12px_24px_rgba(255,152,24,0.22)]">
+            <img src={~p"/images/image2.png"} alt="NAC" class="h-full w-full object-cover" />
+          </span>
+          <span class="text-base font-extrabold">NAC</span>
+        </a>
+
+        <nav class="mt-6 grid gap-2 text-sm font-bold sm:grid-cols-2 lg:mt-10 lg:block lg:space-y-2">
+          <a
+            id="dashboard-overview-link"
+            href={~p"/dashboard"}
+            class="flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white"
+          >
+            <.icon name="hero-chart-bar-square" class="size-5" /> Overview
+          </a>
+          <details
+            :if={can?(@current_user, "view_user")}
+            id="dashboard-users-menu"
+            class="group"
+            data-sidebar-menu="users"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-users" class="size-5" /> Users
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_user")}
+                id="dashboard-user-management-link"
+                href={~p"/user_manage"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-identification" class="size-4" /> User Management
+              </a>
+            </div>
+          </details>
+          <details
+            :if={
+              can?(@current_user, "view_apostle_area") or
+                can?(@current_user, "view_apostle_district") or
+                can?(@current_user, "view_apostle_sub_district") or
+                can?(@current_user, "view_congregation")
+            }
+            id="dashboard-locale-menu"
+            class="group"
+            data-sidebar-menu="locale"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-map-pin" class="size-5" /> Locale
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_apostle_area")}
+                id="dashboard-apostle-area-link"
+                href={~p"/apostlearea"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-map" class="size-4" /> Apostle Area
+              </a>
+
+              <a
+                :if={can?(@current_user, "view_apostle_district")}
+                id="dashboard-apostle-district-link"
+                href={~p"/apostledistricts"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-map-pin" class="size-4" /> District
+              </a>
+
+              <a
+                :if={can?(@current_user, "view_apostle_sub_district")}
+                id="dashboard-apostle-sub-district-link"
+                href={~p"/apostlesubdistricts"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-map-pin" class="size-4" /> Sub-District
+              </a>
+
+              <a
+                :if={can?(@current_user, "view_congregation")}
+                id="dashboard-apostle-congregation-link"
+                href={~p"/congregations"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-home-modern" class="size-4" /> Congregation
+              </a>
+            </div>
+          </details>
+
+          <details
+            :if={
+              can?(@current_user, "view_region") or
+                can?(@current_user, "view_apostle_area_register") or
+                can?(@current_user, "view_apostle_district_register") or
+                can?(@current_user, "view_congregation_register") or
+                can?(@current_user, "view_attendance_register") or
+                can?(@current_user, "view_church_register") or
+                can?(@current_user, "view_orchestra_member") or
+                can?(@current_user, "view_orchestra_instrument")
+            }
+            id="dashboard-register-menu"
+            class="group"
+            data-sidebar-menu="register"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-map-pin" class="size-5" /> Register
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <details
+                id="dashboard-choir-register-menu"
+                class="group/choir"
+                data-sidebar-menu="choir-register"
+              >
+                <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+                  <.icon name="hero-musical-note" class="size-4" /> Choir Register
+                  <.icon
+                    name="hero-chevron-down"
+                    class="ml-auto size-3.5 transition group-open/choir:rotate-180"
+                  />
+                </summary>
+
+                <div class="mt-1 space-y-1 pl-6">
+                  <a
+                    :if={@show_region?}
+                    id="dashboard-region-link"
+                    href={~p"/region"}
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+                  >
+                    <.icon name="hero-globe-alt" class="size-4" /> Region
+                  </a>
+
+                  <a
+                    :if={can?(@current_user, "view_apostle_area_register")}
+                    id="dashboard-apostle-area-register-link"
+                    href={~p"/apostle_area_register"}
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+                  >
+                    <.icon name="hero-map" class="size-4" /> Apostle Area
+                  </a>
+
+                  <a
+                    :if={can?(@current_user, "view_apostle_district_register")}
+                    id="dashboard-apostle-district-register-link"
+                    href={~p"/apostle_district_register"}
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+                  >
+                    <.icon name="hero-map-pin" class="size-4" /> District
+                  </a>
+
+                  <a
+                    :if={can?(@current_user, "view_congregation_register")}
+                    id="dashboard-apostle-congregation-register-link"
+                    href={~p"/apostle_congregation_register"}
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+                  >
+                    <.icon name="hero-home-modern" class="size-4" /> Congregation
+                  </a>
+                </div>
+              </details>
+
+              <a
+                :if={can?(@current_user, "view_attendance_register")}
+                id="layout-attendance-register-link"
+                href={~p"/attendance_register"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-clipboard-document-check" class="size-4" /> Attendance
+              </a>
+
+              <details
+                :if={
+                  can?(@current_user, "view_orchestra_member") or
+                    can?(@current_user, "view_orchestra_instrument")
+                }
+                id="dashboard-orchestra-register-menu"
+                class="group/orchestra"
+                data-sidebar-menu="orchestra-register"
+              >
+                <summary class="flex cursor-pointer list-none items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+                  <.icon name="hero-musical-note" class="size-4" /> Orchestra Register
+                  <.icon
+                    name="hero-chevron-down"
+                    class="ml-auto size-3.5 transition group-open/orchestra:rotate-180"
+                  />
+                </summary>
+
+                <div class="mt-1 space-y-1 pl-6">
+                  <a
+                    :if={can?(@current_user, "view_orchestra_member")}
+                    id="layout-orchestra-members-link"
+                    href={~p"/orchestra_members"}
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+                  >
+                    <.icon name="hero-users" class="size-4" /> Orchestra Members
+                  </a>
+
+                  <a
+                    :if={can?(@current_user, "view_orchestra_instrument")}
+                    id="layout-orchestra-instruments-link"
+                    href={~p"/orchestra_instruments"}
+                    class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+                  >
+                    <.icon name="hero-musical-note" class="size-4" /> Instruments
+                  </a>
+                </div>
+              </details>
+
+              <a
+                :if={can?(@current_user, "view_church_register")}
+                id="layout-church-register-link"
+                href={~p"/church_register"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-clipboard-document-check" class="size-4" /> Church Register
+              </a>
+            </div>
+          </details>
+
+          <details
+            :if={
+              can?(@current_user, "view_choir_group") or
+                can?(@current_user, "view_choir_leader")
+            }
+            id="layout-music-leaders-menu"
+            class="group"
+            data-sidebar-menu="music-leaders"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-musical-note" class="size-5" /> Music Leaders
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_choir_group")}
+                id="dashboard-main-choir-management-link"
+                href="/choir_group_management"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-musical-note" class="size-4" /> Choir groups
+              </a>
+            </div>
+
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_choir_leader")}
+                id="dashboard-orchestra-choir-management-link"
+                href="/choir_leader_management"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-musical-note" class="size-4" /> Choir leaders
+              </a>
+            </div>
+          </details>
+          <details
+            :if={
+              can?(@current_user, "view_ticket_class") or
+                can?(@current_user, "view_ticket_allocation")
+            }
+            id="dashboard-tickets-menu"
+            class="group"
+            data-sidebar-menu="tickets"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-ticket" class="size-5" /> Ticket Management
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_ticket_class")}
+                id="dashboard-apostle-area-ticket-link"
+                href="/ticket_class"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-ticket" class="size-4" /> Ticket Class
+              </a>
+
+              <a
+                :if={can?(@current_user, "view_ticket_allocation")}
+                id="dashboard-apostle-congregation-ticket-link"
+                href="/ticket_allocation"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-ticket" class="size-4" /> Ticket Allocation
+              </a>
+            </div>
+          </details>
+          <details
+            :if={@show_ministers?}
+            id="layout-ministers-menu"
+            class="group"
+            data-sidebar-menu="ministers"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-briefcase" class="size-5" /> Ministers
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                id="layout-minister-management-link"
+                href={~p"/minister_manage"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-briefcase" class="size-4" /> Ministerial Maintenance
+              </a>
+
+              <a
+                id="dashboard-apostle-management-link"
+                href={~p"/apostles"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-academic-cap" class="size-4" /> Ministers Management
+              </a>
+            </div>
+          </details>
+
+          <details
+            :if={
+              can?(@current_user, "view_user_role") or can?(@current_user, "view_theme") or
+                can?(@current_user, "view_program_event") or
+                can?(@current_user, "view_history_entry") or
+                can?(@current_user, "view_announcement") or
+                can?(@current_user, "view_choir_level") or
+                can?(@current_user, "view_feedback")
+            }
+            id="dashboard-settings-menu"
+            class="group"
+            data-sidebar-menu="settings"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-cog-6-tooth" class="size-5" /> Settings
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_user_role")}
+                id="dashboard-roles-link"
+                href="/roles"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-key" class="size-4" /> Role Management
+              </a>
+            </div>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can_access?(@current_user, "/rehearsal_plans")}
+                href="/rehearsal_plans"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-musical-note" class="size-4" /> Add Rehearsal plan
+              </a>
+            </div>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_theme")}
+                id="dashboard-choir-events-link"
+                href="/themes"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-musical-note" class="size-4" /> Add Yearly Theme
+              </a>
+            </div>
+
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_program_event")}
+                id="dashboard-program-events-link"
+                href={~p"/program_events"}
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-calendar-days" class="size-4" /> Program Events
+              </a>
+            </div>
+
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_history_entry")}
+                id="dashboard-history-settings-link"
+                href="/history_settings"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-clock" class="size-4" />Page History
+              </a>
+            </div>
+
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_announcement")}
+                id="dashboard-announcements-link"
+                href="/announcements"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-megaphone" class="size-4" /> Add Announcement
+              </a>
+
+              <a
+                :if={can?(@current_user, "view_choir_level")}
+                href="/choirlevels"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-adjustments-horizontal" class="size-4" /> Choir Levels
+              </a>
+
+              <a
+                :if={can?(@current_user, "view_feedback")}
+                href="/feedback"
+                class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                <.icon name="hero-key" class="size-4" /> Feedback
+              </a>
+            </div>
+          </details>
+
+          <details
+            :if={
+              can?(@current_user, "view_pdf_music") or
+                can?(@current_user, "view_audio_class_group") or
+                can?(@current_user, "view_audio_music")
+            }
+            id="dashboard-pdf-music-menu"
+            class="group"
+            data-sidebar-menu="pdf_music"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-document-text" class="size-5" /> PDF Music Management
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_pdf_music")}
+                href={~p"/pdf_music_management"}
+                class="block rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                PDF Music Management
+              </a>
+            </div>
+
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_audio_class_group")}
+                href={~p"/audio_class_group"}
+                class="block rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                Audio Class Group
+              </a>
+            </div>
+
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                :if={can?(@current_user, "view_audio_music")}
+                href={~p"/audio_music_management"}
+                class="block rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                Audio Management
+              </a>
+            </div>
+          </details>
+
+          <details
+            :if={can?(@current_user, "reports")}
+            id="dashboard-reports-menu"
+            class="group"
+            data-sidebar-menu="reports"
+          >
+            <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white [&::-webkit-details-marker]:hidden">
+              <.icon name="hero-chart-pie" class="size-5" />Reports
+              <.icon
+                name="hero-chevron-down"
+                class="ml-auto size-4 transition group-open:rotate-180"
+              />
+            </summary>
+            <div class="mt-1 space-y-1 pl-8">
+              <a
+                href={~p"/choir_reports"}
+                class="block rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                Choir Reports
+              </a>
+
+              <a
+                href={~p"/music_pdf_reports"}
+                class="block rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                Music PDF Reports
+              </a>
+
+              <a
+                :if={@show_choir_leaders?}
+                href={~p"/music_leaders_reports"}
+                class="block rounded-lg px-3 py-2 text-sm text-[#9aa0c0] transition hover:bg-white/5 hover:text-white"
+              >
+                Music Leaders Reports
+              </a>
+            </div>
+          </details>
+
+          <div class="mt-6 grid gap-2 text-sm font-bold sm:grid-cols-3 lg:mt-auto lg:block lg:space-y-2">
+            <a
+              :if={can?(@current_user, "view_log")}
+              href="/logs"
+              class="flex items-center gap-3 rounded-xl px-3 py-3 transition hover:bg-white/5 hover:text-white"
+            >
+              <.icon name="hero-chat-bubble-left-right" class="size-5" /> Logs
+            </a>
+          </div>
+        </nav>
+      </aside>
+    </div>
+
+    <div class="min-w-0 bg-[#f8f9fe] px-4 py-5 sm:px-6 lg:h-screen lg:overflow-y-auto lg:px-8 xl:px-10">
+      <header class="sticky top-0 z-30 -mx-4 -mt-5 flex flex-col gap-4 border-b border-[#eef0fb] bg-[#f8f9fe]/92 px-4 py-5 backdrop-blur-xl sm:-mx-6 sm:px-6 md:flex-row md:items-center md:justify-between lg:-mx-8 lg:px-8 xl:-mx-10 xl:px-10">
+        <h1 class="text-2xl font-extrabold tracking-normal text-[#17182f] sm:text-3xl">
+          Welcome Back, {@username}
+        </h1>
+
+        <div class="flex items-center gap-3 text-[#17182f]">
+          <div
+            :if={@show_dashboard_search?}
+            class="relative"
+            data-dashboard-menu-root
+            data-dashboard-search-endpoint={~p"/global_search"}
+          >
+            <button
+              id="dashboard-search-button"
+              type="button"
+              class="grid size-10 place-items-center rounded-full transition hover:bg-[#f5f6fb] focus:outline-none focus:ring-4 focus:ring-[#5261d6]/15"
+              aria-label="Search"
+              aria-expanded="false"
+              aria-controls="dashboard-search-panel"
+              data-dashboard-menu-toggle
+            >
+              <.icon name="hero-magnifying-glass" class="size-5" />
+            </button>
+
+            <div
+              id="dashboard-search-panel"
+              class="absolute right-0 top-12 z-50 w-[min(22rem,calc(100vw-2rem))] rounded-2xl border border-[#eef0fb] bg-white p-4 text-left shadow-[0_24px_60px_rgba(26,35,91,0.16)]"
+              role="dialog"
+              aria-label="Dashboard search"
+              hidden
+              data-dashboard-menu-panel
+            >
+              <form id="dashboard-search-form" data-dashboard-search-form>
+                <label
+                  for="dashboard-search-input"
+                  class="mb-2 block text-xs font-extrabold uppercase tracking-[0.14em] text-[#8d93b1]"
+                >
+                  Search system
+                </label>
+                <div class="flex items-center gap-2 rounded-xl border border-[#dfe5f2] bg-[#f8f9fe] px-3 py-2 focus-within:border-[#5261d6] focus-within:ring-4 focus-within:ring-[#5261d6]/10">
+                  <.icon name="hero-magnifying-glass" class="size-4 text-[#8d93b1]" />
+                  <input
+                    id="dashboard-search-input"
+                    type="search"
+                    class="min-w-0 flex-1 bg-transparent text-sm font-bold text-[#11152b] outline-none placeholder:text-[#a2aac0]"
+                    placeholder="Find registers, users, tickets..."
+                    autocomplete="off"
+                    data-dashboard-search-input
+                  />
+                </div>
+              </form>
+
+              <div class="mt-3 max-h-72 space-y-1 overflow-y-auto" data-dashboard-search-results>
+                <a
+                  :if={can?(@current_user, "view_church_register")}
+                  href={~p"/church_register"}
+                  class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#252b50] transition hover:bg-[#f5f7ff]"
+                  data-dashboard-search-item
+                >
+                  <.icon name="hero-clipboard-document-check" class="size-4 text-[#5261d6]" />
+                  Church Register
+                </a>
+                <a
+                  :if={can?(@current_user, "view_attendance_register")}
+                  href={~p"/attendance_register"}
+                  class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#252b50] transition hover:bg-[#f5f7ff]"
+                  data-dashboard-search-item
+                >
+                  <.icon name="hero-clipboard-document-check" class="size-4 text-[#5261d6]" />
+                  Attendance
+                </a>
+                <a
+                  :if={can?(@current_user, "view_user")}
+                  href={~p"/user_manage"}
+                  class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#252b50] transition hover:bg-[#f5f7ff]"
+                  data-dashboard-search-item
+                >
+                  <.icon name="hero-identification" class="size-4 text-[#5261d6]" />
+                  User Management
+                </a>
+                <a
+                  :if={@show_ministers?}
+                  href={~p"/apostles"}
+                  class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#252b50] transition hover:bg-[#f5f7ff]"
+                  data-dashboard-search-item
+                >
+                  <.icon name="hero-academic-cap" class="size-4 text-[#5261d6]" />
+                  Ministers Management
+                </a>
+                <a
+                  :if={can?(@current_user, "view_announcement")}
+                  href={~p"/announcements"}
+                  class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#252b50] transition hover:bg-[#f5f7ff]"
+                  data-dashboard-search-item
+                >
+                  <.icon name="hero-megaphone" class="size-4 text-[#5261d6]" /> Announcements
+                </a>
+                <a
+                  :if={can?(@current_user, "view_ticket_allocation")}
+                  href="/ticket_allocation"
+                  class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#252b50] transition hover:bg-[#f5f7ff]"
+                  data-dashboard-search-item
+                >
+                  <.icon name="hero-ticket" class="size-4 text-[#5261d6]" /> Ticket Allocation
+                </a>
+                <p
+                  class="hidden rounded-xl bg-[#f8f9fe] px-3 py-4 text-center text-sm font-bold text-[#8d93b1]"
+                  data-dashboard-search-empty
+                >
+                  No matching results.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div :if={@show_dashboard_notifications?} class="relative" data-dashboard-menu-root>
+            <button
+              id="dashboard-notifications-button"
+              type="button"
+              class="relative grid size-10 place-items-center rounded-full transition hover:bg-[#f5f6fb] focus:outline-none focus:ring-4 focus:ring-[#5261d6]/15"
+              aria-label="Notifications"
+              aria-expanded="false"
+              aria-controls="dashboard-notifications-panel"
+              data-dashboard-menu-toggle
+            >
+              <.icon name="hero-bell" class="size-5" />
+              <span class="absolute right-2 top-2 size-2 rounded-full bg-[#ff7a80]"></span>
+            </button>
+
+            <div
+              id="dashboard-notifications-panel"
+              class="absolute right-0 top-12 z-50 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-[#eef0fb] bg-white p-4 text-left shadow-[0_24px_60px_rgba(26,35,91,0.16)]"
+              role="dialog"
+              aria-label="Notifications"
+              hidden
+              data-dashboard-menu-panel
+            >
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold text-[#11152b]">Notifications</h2>
+                <span class="rounded-full bg-[#fff5f5] px-2 py-1 text-[0.65rem] font-extrabold text-[#ff7a80]">
+                  New
+                </span>
+              </div>
+              <div class="mt-4 rounded-xl bg-[#f8f9fe] px-4 py-5 text-center">
+                <.icon name="hero-bell-alert" class="mx-auto size-7 text-[#8d93b1]" />
+                <p class="mt-2 text-sm font-extrabold text-[#252b50]">No new notifications</p>
+                <p class="mt-1 text-xs font-semibold text-[#8d93b1]">
+                  Updates and alerts will appear here.
+                </p>
+              </div>
+              <a
+                :if={can?(@current_user, "view_announcement")}
+                href={~p"/announcements"}
+                class="mt-3 flex items-center justify-center gap-2 rounded-xl bg-[#5261d6] px-4 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#3d49b2]"
+              >
+                <.icon name="hero-megaphone" class="size-4" /> View announcements
+              </a>
+            </div>
+          </div>
+
+          <div class="relative" data-dashboard-menu-root>
+            <button
+              id="dashboard-user-menu-button"
+              type="button"
+              class="flex items-center gap-3 rounded-full py-1 pl-1 pr-2 transition hover:bg-[#f5f6fb] focus:outline-none focus:ring-4 focus:ring-[#5261d6]/15"
+              aria-label="User menu"
+              aria-expanded="false"
+              aria-controls="dashboard-user-menu-panel"
+              data-dashboard-menu-toggle
+            >
+              <span
+                aria-label={@username}
+                class="grid size-9 place-items-center rounded-full bg-[#10143b] text-sm font-extrabold text-white ring-2 ring-[#eef0fb]"
+              >
+                {@user_initials}
+              </span>
+              <span class="hidden text-sm font-bold sm:inline">{@username}</span>
+              <.icon name="hero-chevron-down" class="size-4 text-[#8d93b1]" />
+            </button>
+
+            <div
+              id="dashboard-user-menu-panel"
+              class="absolute right-0 top-12 z-50 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-[#eef0fb] bg-white p-2 text-left shadow-[0_24px_60px_rgba(26,35,91,0.16)]"
+              role="menu"
+              aria-label="User menu"
+              hidden
+              data-dashboard-menu-panel
+            >
+              <div class="border-b border-[#eef0fb] px-3 py-3">
+                <p class="text-sm font-extrabold text-[#11152b]">{@username}</p>
+                <p class="text-xs font-semibold text-[#8d93b1]">Signed in</p>
+              </div>
+              <a
+                id="dashboard-profile-link"
+                href={
+                  if @current_user_id,
+                    do: ~p"/user/#{@current_user_id}/edit",
+                    else: ~p"/user_manage"
+                }
+                class="mt-2 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#252b50] transition hover:bg-[#f5f7ff]"
+                role="menuitem"
+              >
+                <.icon name="hero-user-circle" class="size-5 text-[#5261d6]" /> Edit Profile
+              </a>
+              <a
+                id="dashboard-change-password-link"
+                href={
+                  if @current_user_id,
+                    do: ~p"/user/#{@current_user_id}/edit?change_password=true",
+                    else: ~p"/user_manage"
+                }
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#252b50] transition hover:bg-[#f5f7ff]"
+                role="menuitem"
+              >
+                <.icon name="hero-lock-closed" class="size-5 text-[#5261d6]" /> Change Password
+              </a>
+              <a
+                id="dashboard-user-logout-link"
+                href={~p"/users/log_out"}
+                class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-bold text-[#d88400] transition hover:bg-[#fff7e8]"
+                role="menuitem"
+              >
+                <.icon name="hero-arrow-left-on-rectangle" class="size-5" /> Log out
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section
+        :if={@show_dashboard_totals?}
+        id="dashboard-totals"
+        class="mt-6 grid gap-4 rounded-2xl border border-[#eef0fb] bg-white p-4 shadow-[0_18px_45px_rgba(26,35,91,0.06)] sm:grid-cols-2 xl:grid-cols-4"
+      >
+        <div
+          id="dashboard-ministers-total"
+          class="rounded-xl border border-[#f1f3fa] p-4 xl:border-0 xl:border-r xl:p-0 xl:pr-6"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-2xl font-extrabold text-[#101221]">{@total_ministers}</p>
+              <p class="mt-1 text-sm font-semibold text-[#626987]">Total Ministers</p>
+            </div>
+            <span class="grid size-10 place-items-center rounded-xl bg-[#f8f7ff] text-[#6d63ff] shadow-sm">
+              <.icon name="hero-user-group" class="size-5" />
+            </span>
+          </div>
+        </div>
+
+        <div
+          id="dashboard-church-members-total"
+          class="rounded-xl border border-[#f1f3fa] p-4 xl:border-0 xl:border-r xl:p-0 xl:px-6"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-2xl font-extrabold text-[#101221]">{@total_church_members}</p>
+              <p class="mt-1 text-sm font-semibold text-[#626987]">Total Church Members</p>
+            </div>
+            <span class="grid size-10 place-items-center rounded-xl bg-[#fff5f5] text-[#ff7a80] shadow-sm">
+              <.icon name="hero-user-group" class="size-5" />
+            </span>
+          </div>
+        </div>
+
+        <div
+          id="dashboard-choir-members-total"
+          class="rounded-xl border border-[#f1f3fa] p-4 xl:border-0 xl:border-r xl:p-0 xl:px-6"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-2xl font-extrabold text-[#101221]">{@total_choir_members}</p>
+              <p class="mt-1 text-sm font-semibold text-[#626987]">Total Choir Members</p>
+            </div>
+            <span class="grid size-10 place-items-center rounded-xl bg-[#f7f5ff] text-[#8c77ff] shadow-sm">
+              <.icon name="hero-user-group" class="size-5" />
+            </span>
+          </div>
+        </div>
+
+        <div
+          id="dashboard-choir-leaders-total"
+          class="rounded-xl border border-[#f1f3fa] p-4 xl:border-0 xl:p-0 xl:pl-6"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <p class="text-2xl font-extrabold text-[#101221]">{@total_choir_leaders}</p>
+              <p class="mt-1 text-sm font-semibold text-[#626987]">Total Choir Leaders</p>
+            </div>
+            <span class="grid size-10 place-items-center rounded-xl bg-[#fffaf2] text-[#ff9818] shadow-sm">
+              <.icon name="hero-user-group" class="size-5" />
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section
+        :if={@show_dashboard_choir_analytics?}
+        id="dashboard-choir-analytics"
+        class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_21rem]"
+      >
+        <article class="rounded-2xl border border-[#eef0fb] bg-white p-5 shadow-[0_18px_45px_rgba(26,35,91,0.06)] sm:p-6">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="text-lg font-extrabold">Membership Analytics</h2>
+            <.form
+              for={@membership_analysis_form}
+              id="membership-analysis-form"
+              action={~p"/dashboard"}
+              method="get"
+              data-membership-analysis-form
+            >
+              <.input
+                field={@membership_analysis_form[:level]}
+                id="membership-analysis-level"
+                type="select"
+                options={[
+                  {"Region", "region"},
+                  {"Area", "area"},
+                  {"District", "district"},
+                  {"Congregation", "congregation"}
+                ]}
+                class="min-w-40 rounded-xl border border-[#e3e7f4] bg-[#f8f9fe] px-3 py-2 text-sm font-bold text-[#303758] outline-none transition focus:border-[#5261d6] focus:ring-2 focus:ring-[#5261d6]/15"
+              />
+            </.form>
+          </div>
+
+          <div class="mt-6 h-72 overflow-x-auto lg:h-[22rem]">
+            <svg
+              viewBox={@membership_location_chart.view_box}
+              width={@membership_location_chart.width}
+              height="260"
+              class="h-full min-w-full"
+              role="img"
+              aria-label={"Members per #{@membership_analysis_label} chart"}
+            >
+              <g class="text-[#eef1f8]" stroke="currentColor" stroke-width="1">
+                <line x1="40" y1="35" x2={@membership_location_chart.grid_x2} y2="35" />
+                <line x1="40" y1="75" x2={@membership_location_chart.grid_x2} y2="75" />
+                <line x1="40" y1="115" x2={@membership_location_chart.grid_x2} y2="115" />
+                <line x1="40" y1="155" x2={@membership_location_chart.grid_x2} y2="155" />
+                <line x1="40" y1="195" x2={@membership_location_chart.grid_x2} y2="195" />
+              </g>
+              <g class="text-[#9aa4c7] text-[11px] font-bold" fill="currentColor">
+                <text
+                  :for={label <- @membership_location_chart.y_axis_labels}
+                  x={label.x}
+                  y={label.y}
+                >
+                  {label.label}
+                </text>
+                <text
+                  :for={point <- @membership_location_chart.points}
+                  x={point.x}
+                  y="235"
+                  text-anchor="middle"
+                >
+                  {point.label}
+                </text>
+              </g>
+              <path
+                :if={@membership_location_chart.path != ""}
+                d={@membership_location_chart.path}
+                fill="none"
+                stroke="#ff9818"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="3"
+              />
+              <g :for={point <- @membership_location_chart.points}>
+                <circle cx={point.x} cy={point.y} r="5" fill="#ff9818" />
+                <text
+                  x={point.x}
+                  y={point.y - 12}
+                  text-anchor="middle"
+                  fill="#11152b"
+                  class="text-[10px] font-extrabold"
+                >
+                  {point.count}
+                </text>
+              </g>
+              <g :if={@membership_location_chart.points != []}>
+                <rect
+                  x={@membership_location_chart.tooltip_x}
+                  y="40"
+                  width={@membership_location_chart.tooltip_width}
+                  height="58"
+                  rx="12"
+                  fill="white"
+                  filter="url(#chartShadow)"
+                />
+                <text
+                  x={@membership_location_chart.tooltip_x + 16}
+                  y="63"
+                  fill="#a0a8c2"
+                  class="text-[11px] font-bold"
+                >
+                  {@membership_analysis_label} members
+                </text>
+                <text
+                  x={@membership_location_chart.tooltip_x + 16}
+                  y="84"
+                  fill="#11152b"
+                  class="text-[16px] font-extrabold"
+                >
+                  {@membership_location_total} total
+                </text>
+              </g>
+              <text
+                :if={@membership_location_chart.points == []}
+                x={div(@membership_location_chart.width, 2)}
+                y="130"
+                text-anchor="middle"
+                fill="#8b92ad"
+                class="text-[14px] font-bold"
+              >
+                No choir members registered yet.
+              </text>
+              <defs>
+                <filter
+                  id="chartShadow"
+                  x={@membership_location_chart.tooltip_x - 20}
+                  y="20"
+                  width={@membership_location_chart.tooltip_width + 40}
+                  height="98"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="10"
+                    stdDeviation="10"
+                    flood-color="#17215a"
+                    flood-opacity="0.12"
+                  />
+                </filter>
+              </defs>
+            </svg>
+          </div>
+        </article>
+
+        <aside class="rounded-2xl border border-[#eef0fb] bg-white p-5 shadow-[0_18px_45px_rgba(26,35,91,0.06)] sm:p-6">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-extrabold">Members per {@membership_analysis_label}</h2>
+            <button
+              class="grid size-8 place-items-center rounded-full hover:bg-[#f8f9fe]"
+              aria-label="More"
+            >
+              <.icon name="hero-ellipsis-horizontal" class="size-5" />
+            </button>
+          </div>
+
+          <div
+            class="relative mx-auto mt-10 grid size-52 place-items-center rounded-full"
+            style={"background: conic-gradient(#{@membership_location_gradient})"}
+          >
+            <div class="absolute size-32 rounded-full border-[10px] border-white bg-white shadow-[inset_0_0_0_1px_#eef0fb]">
+            </div>
+            <div class="relative text-center">
+              <p class="text-2xl font-extrabold text-[#747b9b]">{@membership_location_total}</p>
+              <p class="mt-1 text-[0.65rem] font-extrabold uppercase tracking-[0.14em] text-[#a0a7c0]">
+                members
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-8 space-y-3 text-xs font-bold text-[#747b9b]">
+            <div
+              :if={@membership_location_counts == []}
+              class="rounded-xl bg-[#f8f9fe] px-4 py-3 text-center text-[#8b92ad]"
+            >
+              No choir members registered yet.
+            </div>
+            <div
+              :for={{location, index} <- Enum.with_index(@membership_location_counts)}
+              id={"membership-location-#{@membership_analysis_level}-#{location.id}"}
+              class="flex items-center justify-between gap-3 rounded-xl px-3 py-2 transition hover:bg-[#f8f9fe]"
+            >
+              <span class="inline-flex min-w-0 items-center gap-2">
+                <span
+                  class="size-2 shrink-0 rounded-full"
+                  style={"background: #{Enum.at(@membership_location_colors, rem(index, length(@membership_location_colors)))}"}
+                >
+                </span>
+                <span class="truncate">{location.name}</span>
+              </span>
+              <span class="shrink-0 font-extrabold text-[#11152b]">{location.count}</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section
+        :if={@show_dashboard_choir_analytics?}
+        id="dashboard-instrument-location-charts"
+        class="mt-6 grid gap-6 xl:grid-cols-2"
+      >
+        <article
+          :for={chart <- @instrument_location_charts}
+          id={"dashboard-instruments-per-#{chart.id}"}
+          class="overflow-hidden rounded-2xl border border-[#e8ecf7] bg-white shadow-[0_18px_45px_rgba(26,35,91,0.07)]"
+        >
+          <div class="border-b border-[#eef1f8] bg-[#fbfcff] p-5 sm:p-6">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex min-w-0 items-start gap-3">
+                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#fff4e6] text-[#d88400] shadow-sm">
+                  <.icon name="hero-musical-note" class="size-5" />
+                </span>
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-[#d88400]">
+                    {chart.eyebrow}
+                  </p>
+                  <h2 class="mt-1 text-lg font-extrabold leading-tight text-[#101221]">
+                    Per {chart.label}
+                  </h2>
+                </div>
+              </div>
+              <div class="rounded-xl border border-[#e6eaff] bg-white px-4 py-3 text-right shadow-sm">
+                <p class="text-2xl font-extrabold leading-none text-[#5261d6]">{chart.total}</p>
+                <p class="mt-1 text-xs font-bold uppercase tracking-[0.08em] text-[#747b9b]">
+                  Total
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 sm:p-6">
+            <div
+              :if={chart.bars == []}
+              class="grid min-h-32 place-items-center rounded-xl border border-dashed border-[#dfe5f4] bg-[#f8f9fe] px-4 py-6 text-center text-sm font-bold text-[#747b9b]"
+            >
+              {chart.empty_message}
+            </div>
+            <div
+              :if={chart.bars != []}
+              class="overflow-x-auto rounded-xl border border-[#edf1f8] bg-white px-4 py-5"
+            >
+              <div class="flex min-w-full items-end gap-4">
+                <div
+                  :for={bar <- chart.bars}
+                  id={"dashboard-instrument-#{chart.id}-#{bar.id}"}
+                  class="flex min-w-24 flex-1 flex-col items-center gap-3"
+                >
+                  <span class="rounded-full bg-[#f2f4ff] px-3 py-1 text-xs font-extrabold text-[#5261d6]">
+                    {bar.count}
+                  </span>
+                  <div class="flex h-36 w-full items-end justify-center rounded-xl bg-[#f7f8fe] px-3 py-3">
+                    <div
+                      class="w-full max-w-14 rounded-t-xl bg-[#5261d6] shadow-[0_10px_18px_rgba(82,97,214,0.22)] transition-all duration-300"
+                      style={"height: #{bar.width}%"}
+                    >
+                    </div>
+                  </div>
+                  <span class="line-clamp-2 min-h-10 text-center text-xs font-extrabold leading-5 text-[#303758]">
+                    {bar.name}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </section>
+</main>

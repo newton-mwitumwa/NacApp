@@ -1,0 +1,14 @@
+{
+  "sqltools.connections": [
+    {
+      "name": "Nac - PostgreSQL",
+      "driver": "PostgreSQL",
+      "server": "localhost",
+      "port": 5432,
+      "database": "Nac",
+      "username": "postgres",
+      "password": "postgres",
+      "previewLimit": 50
+    }
+  ]
+}

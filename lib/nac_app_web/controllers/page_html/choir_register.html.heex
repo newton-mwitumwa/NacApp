@@ -1,0 +1,182 @@
+<Layouts.flash_group flash={@flash} />
+
+<main
+  id="public-choir-register-page"
+  class={[
+    "min-h-screen bg-[#eef1f7] px-4 py-6 text-[#11152b] sm:px-6 lg:px-8",
+    @generated_member_number && "flex items-center justify-center"
+  ]}
+>
+  <section
+    id="choir-register-popup"
+    class="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_80px_rgba(17,21,43,0.18)]"
+  >
+    <header class="flex items-start justify-between gap-4 border-b border-[#e7ebf4] px-5 py-5 sm:px-7">
+      <div :if={!@generated_member_number} class="flex min-w-0 items-start gap-3">
+        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#fff2df] text-[#f58213]">
+          <.icon name="hero-plus" class="size-6" />
+        </span>
+        <div class="min-w-0">
+          <h1 class="text-xl font-extrabold tracking-normal text-[#11152b] sm:text-2xl">
+            Create Choir Register Member
+          </h1>
+          <p class="mt-2 text-sm font-semibold leading-6 text-[#5f6b8a]">
+            Add a choir member without leaving the register.
+          </p>
+        </div>
+      </div>
+
+      <.link
+        id="choir-register-close"
+        navigate={~p"/"}
+        class="grid size-11 shrink-0 place-items-center rounded-full border border-[#dfe5f2] bg-white text-[#5f6b8a] transition hover:border-[#c8d0e1] hover:bg-[#f7f9fc] hover:text-[#11152b]"
+        aria-label="Close choir member registration"
+      >
+        <.icon name="hero-x-mark" class="size-5" />
+      </.link>
+    </header>
+
+    <section
+      :if={@generated_member_number}
+      id="public-choir-register-success"
+      class="mx-auto my-8 max-w-4xl rounded-xl border border-[#cfe9d9] bg-[#f2fbf5] p-5"
+    >
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-[#159a50]">
+            Registration submitted
+          </p>
+          <h2 class="mt-2 text-lg font-extrabold text-[#11152b]">
+            Copy this member number
+          </h2>
+          <p class="mt-2 text-sm font-semibold leading-6 text-[#52607a]">
+            Keep this number. It will be used for choir attendance and member lookup.
+          </p>
+        </div>
+        <div class="w-full sm:w-72">
+          <label
+            for="generated-member-number"
+            class="mb-2 block text-sm font-bold text-[#11152b]"
+          >
+            Member number
+          </label>
+          <input
+            id="generated-member-number"
+            type="text"
+            readonly
+            value={@generated_member_number}
+            class="w-full rounded-lg border border-[#9ed7b3] bg-white px-4 py-3 text-center text-2xl font-extrabold tracking-[0.18em] text-[#11152b] shadow-sm outline-none focus:ring-4 focus:ring-[#159a50]/15"
+          />
+        </div>
+      </div>
+    </section>
+
+    <.form
+      :if={!@generated_member_number}
+      for={@choir_member_form}
+      id="public-choir-register-form"
+      action={~p"/register_choir_member"}
+      method="post"
+      class="space-y-6 px-5 py-6 sm:px-7"
+    >
+      <div class="grid gap-5 rounded-xl border border-[#dfe5f2] bg-[#fcfdff] p-4 sm:grid-cols-2 sm:p-5">
+        <.input
+          field={@choir_member_form[:congregation_id]}
+          type="select"
+          label="Congregation"
+          prompt="Select congregation"
+          options={@congregation_options}
+          class="w-full rounded-lg border border-[#dce3ef] bg-white px-3.5 py-3 text-sm font-semibold text-[#11152b] shadow-sm outline-none transition focus:border-[#5261d6] focus:ring-4 focus:ring-[#5261d6]/15"
+        />
+        <.input
+          field={@choir_member_form[:first_name]}
+          type="text"
+          label="First name"
+          placeholder="First name"
+          autocomplete="given-name"
+          class="w-full rounded-lg border border-[#dce3ef] bg-white px-3.5 py-3 text-sm font-semibold text-[#11152b] shadow-sm outline-none transition placeholder:text-[#a2aac0] focus:border-[#5261d6] focus:ring-4 focus:ring-[#5261d6]/15"
+        />
+
+        <div class="rounded-lg border border-[#dce3ef] bg-[#f8fbff] px-3.5 py-3">
+          <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-[#8b92ad]">
+            Member number
+          </p>
+          <p class="mt-2 text-sm font-extrabold text-[#11152b]">Auto generated</p>
+          <p class="mt-1 text-xs font-semibold leading-5 text-[#66708f]">
+            The system assigns a random 6-digit number when this member is saved.
+          </p>
+        </div>
+
+        <.input
+          field={@choir_member_form[:last_name]}
+          type="text"
+          label="Last name"
+          placeholder="Last name"
+          autocomplete="family-name"
+          class="w-full rounded-lg border border-[#dce3ef] bg-white px-3.5 py-3 text-sm font-semibold text-[#11152b] shadow-sm outline-none transition placeholder:text-[#a2aac0] focus:border-[#5261d6] focus:ring-4 focus:ring-[#5261d6]/15"
+        />
+        <.input
+          field={@choir_member_form[:mobile_number]}
+          type="tel"
+          label="Mobile number"
+          placeholder="e.g. 0970000000"
+          autocomplete="tel"
+          class="w-full rounded-lg border border-[#dce3ef] bg-white px-3.5 py-3 text-sm font-semibold text-[#11152b] shadow-sm outline-none transition placeholder:text-[#a2aac0] focus:border-[#5261d6] focus:ring-4 focus:ring-[#5261d6]/15"
+        />
+        <.input
+          field={@choir_member_form[:choir_category]}
+          type="select"
+          label="Choir category"
+          prompt="Select category"
+          options={@choir_category_options}
+          class="w-full rounded-lg border border-[#dce3ef] bg-white px-3.5 py-3 text-sm font-semibold text-[#11152b] shadow-sm outline-none transition focus:border-[#5261d6] focus:ring-4 focus:ring-[#5261d6]/15"
+        />
+        <.input
+          field={@choir_member_form[:choir_group]}
+          type="select"
+          label="Choir group"
+          prompt="Select group"
+          options={@choir_group_options}
+          class="w-full rounded-lg border border-[#dce3ef] bg-white px-3.5 py-3 text-sm font-semibold text-[#11152b] shadow-sm outline-none transition focus:border-[#5261d6] focus:ring-4 focus:ring-[#5261d6]/15"
+        />
+
+        <div class="sm:col-span-2">
+          <p class="mb-2 text-sm font-bold text-[#11152b]">Choir levels</p>
+          <div class="grid gap-2 rounded-lg border border-[#dce3ef] bg-white p-3 sm:grid-cols-2">
+            <label
+              :for={{label, value} <- @choir_level_options}
+              class="flex items-center gap-3 rounded-lg border border-[#edf0f7] px-3 py-2 text-sm font-semibold text-[#313957] transition hover:border-[#5261d6]/40 hover:bg-[#f7f8ff]"
+            >
+              <input
+                type="checkbox"
+                name="choir_member[choir_level_ids_list][]"
+                value={value}
+                checked={choir_level_checked?(@choir_member_form, value)}
+                class="size-4 rounded border-[#cfd6e8] text-[#5261d6] focus:ring-[#5261d6]/20"
+              />
+              <span>{label}</span>
+            </label>
+            <input type="hidden" name="choir_member[choir_level_ids_list][]" value="" />
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex flex-col-reverse gap-3 border-t border-[#edf0f7] pt-5 sm:flex-row sm:justify-end">
+        <.link
+          id="public-choir-register-cancel"
+          navigate={~p"/"}
+          class="inline-flex items-center justify-center rounded-lg border border-[#dde2ef] bg-white px-5 py-3 text-sm font-extrabold text-[#313957] transition hover:bg-[#f7f9fc]"
+        >
+          Cancel
+        </.link>
+        <button
+          id="public-choir-register-submit"
+          type="submit"
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#ff9818] px-5 py-3 text-sm font-extrabold text-white shadow-[0_12px_26px_rgba(255,152,24,0.28)] transition hover:-translate-y-0.5 hover:bg-[#ea8508] focus:outline-none focus:ring-4 focus:ring-[#ff9818]/20"
+        >
+          <.icon name="hero-check" class="size-5" /> Save Member
+        </button>
+      </footer>
+    </.form>
+  </section>
+</main>

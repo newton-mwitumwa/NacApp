@@ -1,0 +1,81 @@
+<Layouts.flash_group flash={@flash} />
+
+<main
+  id="public-qr-attendance-page"
+  class="grid min-h-screen place-items-center bg-[#162434] px-4 py-10 text-[#162434]"
+>
+  <img
+    src={~p"/images/image3.png"}
+    data-image-rotator
+    data-image-rotator-sources={"#{~p"/images/image3.png"},#{~p"/images/image4.png"},#{~p"/images/image5.png"}"}
+    alt=""
+    class="fixed inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-700"
+  />
+  <div class="fixed inset-0 -z-10 bg-[#162434]/76"></div>
+
+  <section
+    id="qr-attendance-popup"
+    class="w-full max-w-md overflow-hidden rounded-lg border border-white/20 bg-white shadow-[0_30px_90px_rgba(0,0,0,0.32)]"
+  >
+    <div class="border-b border-slate-200 px-5 py-5 sm:px-7">
+      <p class="text-xs font-extrabold uppercase tracking-[0.22em] text-[#b46b11]">
+        QR attendance
+      </p>
+      <h1 class="mt-2 text-2xl font-extrabold tracking-normal text-[#162434]">
+        Enter Man Number
+      </h1>
+      <div class="mt-3 rounded-md bg-[#f7f8f4] px-4 py-3 text-sm font-bold text-slate-600">
+        <p id="qr-attendance-program">{@program_event_name}</p>
+        <p id="qr-attendance-date" class="mt-1">
+          {if(@practice_date, do: Calendar.strftime(@practice_date, "%d %b %Y"), else: "-")}
+        </p>
+      </div>
+    </div>
+
+    <div
+      :if={@marked_member_name}
+      id="qr-attendance-success"
+      class="mx-5 mt-5 rounded-md border border-[#bde8cd] bg-[#eafaf0] px-4 py-3 text-sm font-extrabold text-[#12733d] sm:mx-7"
+    >
+      Attendance marked for {@marked_member_name}.
+    </div>
+
+    <div
+      :if={@qr_attendance_already_marked and is_nil(@marked_member_name)}
+      id="qr-attendance-already-marked"
+      class="mx-5 mt-5 rounded-md border border-[#f8d79b] bg-[#fff7e8] px-4 py-3 text-sm font-extrabold text-[#8a520c] sm:mx-7"
+    >
+      Attendance has already been marked from this device.
+    </div>
+
+    <.form
+      :if={!@qr_attendance_already_marked}
+      for={@qr_attendance_form}
+      id="qr-attendance-form"
+      action={~p"/qr_attendance"}
+      method="post"
+      class="space-y-5 px-5 py-6 sm:px-7"
+    >
+      <input type="hidden" name="qr_attendance_token" value={@qr_attendance_token} />
+
+      <.input
+        field={@qr_attendance_form[:man_number]}
+        type="text"
+        label="Man number"
+        placeholder="Enter man number"
+        autocomplete="off"
+        inputmode="numeric"
+        autofocus
+        required
+        class="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm font-semibold text-[#162434] outline-none transition placeholder:text-slate-400 focus:border-[#f8b24a] focus:ring-4 focus:ring-[#f8b24a]/20"
+      />
+
+      <.button
+        phx-disable-with="Marking..."
+        class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#f8b24a] px-5 py-3 text-sm font-extrabold text-[#162434] shadow-[0_14px_30px_rgba(248,178,74,0.24)] transition hover:-translate-y-0.5 hover:bg-[#ffd074]"
+      >
+        <.icon name="hero-check" class="size-5" /> Mark Attendance
+      </.button>
+    </.form>
+  </section>
+</main>
